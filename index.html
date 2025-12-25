@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme - Neumorphism Product</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#E0E5EC',
+                        foreground: '#3D4852',
+                        muted: '#6B7280',
+                        accent: '#6C63FF',
+                        'accent-light': '#8B84FF',
+                        'accent-secondary': '#38B2AC',
+                    },
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        body: ['"DM Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        extruded: '9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255,0.5)',
+                        'extruded-hover': '12px 12px 20px rgb(163,177,198,0.7), -12px -12px 20px rgba(255,255,255,0.6)',
+                        'extruded-small': '5px 5px 10px rgb(163,177,198,0.6), -5px -5px 10px rgba(255,255,255,0.5)',
+                        inset: 'inset 6px 6px 10px rgb(163,177,198,0.6), inset -6px -6px 10px rgba(255,255,255,0.5)',
+                        'inset-deep': 'inset 10px 10px 20px rgb(163,177,198,0.7), inset -10px -10px 20px rgba(255,255,255,0.6)',
+                        'inset-small': 'inset 3px 3px 6px rgb(163,177,198,0.6), inset -3px -3px 6px rgba(255,255,255,0.5)',
+                    },
+                    borderRadius: {
+                        '3xl': '32px',
+                        '2xl': '16px',
+                        'xl': '12px',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E0E5EC;
+            color: #3D4852;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Hide scrollbar for horizontal scroll areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body antialiased min-h-screen selection:bg-accent selection:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 px-6 py-4 bg-background/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl shadow-extruded flex items-center justify-center text-accent group-hover:shadow-extruded-hover transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight text-foreground">Acme</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-muted font-medium hover:text-accent transition-colors">Features</a>
+                <a href="#blog" class="text-muted font-medium hover:text-accent transition-colors">Blog</a>
+                <a href="#pricing" class="text-muted font-medium hover:text-accent transition-colors">Pricing</a>
+                <a href="#about" class="text-muted font-medium hover:text-accent transition-colors">About</a>
+                <button class="px-6 py-3 rounded-2xl bg-background text-accent font-bold shadow-extruded hover:shadow-extruded-hover hover:-translate-y-[1px] active:shadow-inset-small active:translate-y-[1px] transition-all duration-300">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full shadow-inset-small text-accent font-bold text-sm mb-8">
+                    <span class="w-2 h-2 rounded-full bg-accent"></span>
+                    New Version 2.0
+                </div>
+                <h1 class="font-display font-extrabold text-5xl md:text-7xl tracking-tight text-foreground leading-[1.1] mb-6">
+                    Transform your <br>
+                    <span class="text-accent">Workflow</span>
+                </h1>
+                <p class="text-muted text-lg md:text-xl leading-relaxed mb-10 max-w-lg">
+                    The all-in-one platform for modern teams. Streamline collaboration, automate tasks, and scale with confidence.
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <button class="px-8 py-4 rounded-2xl bg-accent text-white font-bold shadow-[6px_6px_12px_#5a52d5,-6px_-6px_12px_#7e74ff] hover:shadow-[8px_8px_16px_#5a52d5,-8px_-8px_16px_#7e74ff] hover:-translate-y-[1px] active:shadow-[inset_4px_4px_8px_#5a52d5,inset_-4px_-4px_8px_#7e74ff] active:translate-y-[1px] transition-all duration-300">
+                        Start Free Trial
+                    </button>
+                    <button class="px-8 py-4 rounded-2xl bg-background text-foreground font-bold shadow-extruded hover:shadow-extruded-hover hover:-translate-y-[1px] active:shadow-inset-small active:translate-y-[1px] transition-all duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+            <div class="relative z-10 flex justify-center md:justify-end">
+                <div class="relative w-full max-w-md aspect-square rounded-[40px] bg-background shadow-extruded flex items-center justify-center p-8 animate-float">
+                    <div class="absolute inset-4 rounded-[32px] shadow-inset-deep flex items-center justify-center overflow-hidden">
+                         <!-- Abstract Dashboard UI -->
+                         <div class="w-full h-full p-6 flex flex-col gap-4 opacity-80">
+                            <div class="flex gap-4">
+                                <div class="w-1/3 h-24 rounded-2xl bg-background shadow-extruded"></div>
+                                <div class="w-1/3 h-24 rounded-2xl bg-background shadow-extruded"></div>
+                                <div class="w-1/3 h-24 rounded-2xl bg-background shadow-extruded"></div>
+                            </div>
+                            <div class="flex-1 rounded-2xl bg-background shadow-inset"></div>
+                            <div class="h-16 rounded-2xl bg-background shadow-extruded flex items-center px-4 gap-3">
+                                <div class="w-8 h-8 rounded-full bg-accent/20"></div>
+                                <div class="h-2 w-24 bg-muted/20 rounded-full"></div>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. Powerful Features -->
+    <section id="features" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-3xl md:text-4xl text-foreground mb-4">Powerful Features</h2>
+                <p class="text-muted">Everything you need to succeed.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature Cards -->
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 hover:shadow-extruded-hover transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl shadow-inset-deep flex items-center justify-center text-accent mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></div>
+                    <h3 class="font-bold text-lg mb-2">Real-time Collaboration</h3>
+                </div>
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 hover:shadow-extruded-hover transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl shadow-inset-deep flex items-center justify-center text-accent-secondary mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+                    <h3 class="font-bold text-lg mb-2">Smart Automation</h3>
+                </div>
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 hover:shadow-extruded-hover transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl shadow-inset-deep flex items-center justify-center text-accent mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg></div>
+                    <h3 class="font-bold text-lg mb-2">Advanced Analytics</h3>
+                </div>
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 hover:shadow-extruded-hover transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl shadow-inset-deep flex items-center justify-center text-accent-light mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg></div>
+                    <h3 class="font-bold text-lg mb-2">Seamless Integrations</h3>
+                </div>
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 hover:shadow-extruded-hover transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl shadow-inset-deep flex items-center justify-center text-accent mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+                    <h3 class="font-bold text-lg mb-2">Enterprise Security</h3>
+                </div>
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 hover:shadow-extruded-hover transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl shadow-inset-deep flex items-center justify-center text-accent-secondary mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></div>
+                    <h3 class="font-bold text-lg mb-2">24/7 Support</h3>
+                </div>
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 hover:shadow-extruded-hover transition-all duration-300 md:col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl shadow-inset-deep flex items-center justify-center text-accent mb-4"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                        <h3 class="font-bold text-lg mb-2">Global Infrastructure</h3>
+                    </div>
+                    <p class="text-muted text-sm">Deployed across 20+ regions worldwide for low latency and high availability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Acme Blog (Waterfall) -->
+    <section id="blog" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+             <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-3xl md:text-4xl text-foreground mb-4">Latest Insights</h2>
+                <p class="text-muted">From the Acme Blog</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-[minmax(100px,auto)]">
+                <!-- Main Featured Post -->
+                <div class="md:col-span-2 md:row-span-2 bg-background rounded-3xl p-6 shadow-extruded hover:shadow-extruded-hover transition-all group cursor-pointer">
+                    <div class="w-full h-64 md:h-80 rounded-2xl shadow-inset-deep mb-6 overflow-hidden relative">
+                         <!-- Placeholder Image -->
+                         <div class="absolute inset-0 bg-gradient-to-br from-accent/10 to-accent/5 flex items-center justify-center text-accent/20">
+                             <!-- <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg> -->
+                             <img src="https://www.designprompts.dev/blog-post-media/1.jpg" alt="">
+                         </div>
+                    </div>
+                    <div class="px-2">
+                        <span class="text-accent font-bold text-sm tracking-wide uppercase">Featured</span>
+                        <h3 class="font-display font-bold text-2xl md:text-3xl mt-2 mb-4 group-hover:text-accent transition-colors">The Future of Remote Work: Trends to Watch in 2025</h3>
+                        <p class="text-muted line-clamp-3">Discover how AI and asynchronous collaboration are reshaping the way we work. We dive deep into the tools and strategies that successful distributed teams are using to stay ahead.</p>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                 <a href="https://blog.932000.xyz/article/2bda3db7-2964-80fa-a21c-e6ba3e966034" target="_blank">
+                    <div class="bg-background rounded-3xl p-6 shadow-extruded hover:shadow-extruded-hover transition-all group cursor-pointer">
+                        <div class="w-full h-40 rounded-2xl shadow-inset-deep mb-4 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-gradient-to-br from-accent-secondary/10 to-accent-secondary/5">
+                                <img src="https://pic.sl.al/gdrive/pic/2025-12-03/fileid_1w3a-B808uKolsRcfCFuyVFINtHbOKuUi_07524742-7b14-495e-874e-d13d427ff964.png" alt="">
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2 group-hover:text-accent transition-colors">Optimizing Workflow Automation</h3>
+                        <p class="text-muted text-sm line-clamp-2">Tips and tricks to reduce manual tasks.</p>
+                    </div>
+                 </a>
+
+                <!-- Post 3 -->
+                <div class="bg-background rounded-3xl p-6 shadow-extruded hover:shadow-extruded-hover transition-all group cursor-pointer">
+                    <div class="w-full h-40 rounded-2xl shadow-inset-deep mb-4 overflow-hidden relative">
+                         <div class="absolute inset-0 bg-gradient-to-br from-accent-light/10 to-accent-light/5"></div>
+                    </div>
+                    <h3 class="font-display font-bold text-lg mb-2 group-hover:text-accent transition-colors">Design Systems 101</h3>
+                    <p class="text-muted text-sm line-clamp-2">Building consistent UIs at scale.</p>
+                </div>
+                
+                 <!-- Post 4 -->
+                <div class="bg-background rounded-3xl p-6 shadow-extruded hover:shadow-extruded-hover transition-all group cursor-pointer">
+                    <div class="w-full h-40 rounded-2xl shadow-inset-deep mb-4 overflow-hidden relative">
+                         <div class="absolute inset-0 bg-gradient-to-br from-foreground/5 to-foreground/5"></div>
+                    </div>
+                    <h3 class="font-display font-bold text-lg mb-2 group-hover:text-accent transition-colors">Security Best Practices</h3>
+                    <p class="text-muted text-sm line-clamp-2">Keeping your data safe in the cloud.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Why Teams Choose Us -->
+    <section class="py-20 px-6 bg-background">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-3xl md:text-4xl text-foreground mb-4">Why Teams Choose Us</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="flex gap-6">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl shadow-extruded flex items-center justify-center text-accent">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl mb-2">Save time and resources</h3>
+                        <p class="text-muted">Reduce manual work by up to 60% with intelligent automation and streamlined processes.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl shadow-extruded flex items-center justify-center text-accent-secondary">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl mb-2">Improve team productivity</h3>
+                        <p class="text-muted">Give your team the tools they need to collaborate effectively and deliver results faster.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl shadow-extruded flex items-center justify-center text-accent-light">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl mb-2">Scale with confidence</h3>
+                        <p class="text-muted">Built to grow with your business. From startups to enterprises, Acme adapts to your needs.</p>
+                    </div>
+                </div>
+                <div class="flex gap-6">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl shadow-extruded flex items-center justify-center text-foreground">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl mb-2">Stay organized</h3>
+                        <p class="text-muted">Keep all your work in one place. No more scattered tools, lost files, or missed deadlines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Trusted by Innovative Teams -->
+    <section class="py-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-foreground mb-12 text-center">Trusted by Innovative Teams</h2>
+            
+            <!-- Marquee Container -->
+            <div class="relative">
+                <!-- Fade Gradients -->
+                <!-- <div class="absolute top-0 left-0 w-32 h-full bg-gradient-to-r from-background to-transparent z-10 pointer-events-none"></div> -->
+                <!-- <div class="absolute top-0 right-0 w-32 h-full bg-gradient-to-l from-background to-transparent z-10 pointer-events-none"></div> -->
+
+                <!-- Scrolling Track -->
+                <div class="flex gap-8 w-max animate-marquee hover:[animation-play-state:paused] py-4">
+                    <!-- Original Items -->
+                    <div class="flex gap-8">
+                        <!-- Testimonial 1 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">Sarah Chen</h4>
+                                    <p class="text-xs text-muted">CTO at TechFlow</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"Acme has completely transformed how our engineering team operates. The automation features alone saved us 20 hours a week."</p>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">Marcus Johnson</h4>
+                                    <p class="text-xs text-muted">Product Manager</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"The interface is so intuitive. It's rare to find software that is both powerful and a joy to use. The neumorphic design is stunning."</p>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jessica" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">Jessica Lee</h4>
+                                    <p class="text-xs text-muted">Design Director</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"Finally, a tool that respects design principles. It's not just about function; the form factor makes it a pleasure to work in all day."</p>
+                        </div>
+                        <!-- Testimonial 4 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=David" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">David Miller</h4>
+                                    <p class="text-xs text-muted">Founder</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"Scaling our startup was seamless with Acme. The infrastructure is rock solid and the support team is incredible."</p>
+                        </div>
+                        <!-- Testimonial 5 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Anna" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">Anna Smith</h4>
+                                    <p class="text-xs text-muted">Operations Lead</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"We tried everything else. Nothing compares to the clarity and organization we get with Acme. Highly recommended."</p>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate Items for Loop -->
+                    <div class="flex gap-8" aria-hidden="true">
+                        <!-- Testimonial 1 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">Sarah Chen</h4>
+                                    <p class="text-xs text-muted">CTO at TechFlow</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"Acme has completely transformed how our engineering team operates. The automation features alone saved us 20 hours a week."</p>
+                        </div>
+                        <!-- Testimonial 2 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">Marcus Johnson</h4>
+                                    <p class="text-xs text-muted">Product Manager</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"The interface is so intuitive. It's rare to find software that is both powerful and a joy to use. The neumorphic design is stunning."</p>
+                        </div>
+                        <!-- Testimonial 3 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jessica" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">Jessica Lee</h4>
+                                    <p class="text-xs text-muted">Design Director</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"Finally, a tool that respects design principles. It's not just about function; the form factor makes it a pleasure to work in all day."</p>
+                        </div>
+                        <!-- Testimonial 4 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=David" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">David Miller</h4>
+                                    <p class="text-xs text-muted">Founder</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"Scaling our startup was seamless with Acme. The infrastructure is rock solid and the support team is incredible."</p>
+                        </div>
+                        <!-- Testimonial 5 -->
+                        <div class="w-[350px] bg-background rounded-3xl p-8 shadow-extruded">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 rounded-full shadow-inset-deep bg-gray-200 overflow-hidden">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Anna" alt="User" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-foreground">Anna Smith</h4>
+                                    <p class="text-xs text-muted">Operations Lead</p>
+                                </div>
+                            </div>
+                            <p class="text-muted italic">"We tried everything else. Nothing compares to the clarity and organization we get with Acme. Highly recommended."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Simple, Transparent Pricing -->
+    <section id="pricing" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-3xl md:text-4xl text-foreground mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-muted">Choose the plan that's right for you.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                <!-- Starter -->
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2">Starter</h3>
+                    <div class="text-4xl font-display font-bold mb-6">$0<span class="text-lg text-muted font-normal">/mo</span></div>
+                    <p class="text-muted text-sm mb-8">Perfect for individuals and hobbyists.</p>
+                    <ul class="space-y-4 mb-8 text-sm text-muted">
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 1 User</li>
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 5 Projects</li>
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Community Support</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-2xl bg-background text-foreground font-bold shadow-extruded hover:shadow-extruded-hover active:shadow-inset-small transition-all">Get Started</button>
+                </div>
+
+                <!-- Professional -->
+                <div class="bg-background rounded-3xl p-8 shadow-extruded relative transform md:-translate-y-4 z-10 border-2 border-transparent">
+                     <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 rounded-full text-xs font-bold shadow-lg">MOST POPULAR</div>
+                    <h3 class="font-bold text-xl mb-2 text-accent">Professional</h3>
+                    <div class="text-4xl font-display font-bold mb-6">$29<span class="text-lg text-muted font-normal">/mo</span></div>
+                    <p class="text-muted text-sm mb-8">For growing teams and businesses.</p>
+                    <ul class="space-y-4 mb-8 text-sm text-muted">
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Up to 10 Users</li>
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Unlimited Projects</li>
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Advanced Analytics</li>
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Priority Support</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-2xl bg-accent text-white font-bold shadow-[6px_6px_12px_#5a52d5,-6px_-6px_12px_#7e74ff] hover:shadow-[8px_8px_16px_#5a52d5,-8px_-8px_16px_#7e74ff] active:shadow-[inset_4px_4px_8px_#5a52d5,inset_-4px_-4px_8px_#7e74ff] transition-all">Start Free Trial</button>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="bg-background rounded-3xl p-8 shadow-extruded hover:-translate-y-2 transition-all duration-300">
+                    <h3 class="font-bold text-xl mb-2">Enterprise</h3>
+                    <div class="text-4xl font-display font-bold mb-6">Custom</div>
+                    <p class="text-muted text-sm mb-8">For large organizations with specific needs.</p>
+                    <ul class="space-y-4 mb-8 text-sm text-muted">
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Unlimited Users</li>
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> SSO & Advanced Security</li>
+                        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-accent-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Dedicated Account Manager</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-2xl bg-background text-foreground font-bold shadow-extruded hover:shadow-extruded-hover active:shadow-inset-small transition-all">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="faq" class="py-20 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-3xl md:text-4xl text-foreground mb-4">Frequently Asked Questions</h2>
+            </div>
+            <div class="space-y-6">
+                <!-- Q1 -->
+                <details class="group bg-background rounded-3xl shadow-extruded open:shadow-inset transition-all duration-300">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-lg text-foreground">
+                        How does the free trial work?
+                        <span class="transition-transform group-open:rotate-180">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-muted leading-relaxed">
+                        Start your 14-day free trial with no credit card required. You'll have full access to all features in your chosen plan. Cancel anytime during the trial period without being charged.
+                    </div>
+                </details>
+                <!-- Q2 -->
+                <details class="group bg-background rounded-3xl shadow-extruded open:shadow-inset transition-all duration-300">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-lg text-foreground">
+                        Can I change plans later?
+                        <span class="transition-transform group-open:rotate-180">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-muted leading-relaxed">
+                        Yes! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate any charges or credits to your account.
+                    </div>
+                </details>
+                <!-- Q3 -->
+                <details class="group bg-background rounded-3xl shadow-extruded open:shadow-inset transition-all duration-300">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-lg text-foreground">
+                        What payment methods do you accept?
+                        <span class="transition-transform group-open:rotate-180">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-muted leading-relaxed">
+                        We accept all major credit cards (Visa, MasterCard, American Express), as well as PayPal and wire transfers for annual plans.
+                    </div>
+                </details>
+                <!-- Q4 -->
+                <details class="group bg-background rounded-3xl shadow-extruded open:shadow-inset transition-all duration-300">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-lg text-foreground">
+                        Is my data secure?
+                        <span class="transition-transform group-open:rotate-180">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-muted leading-relaxed">
+                        Absolutely. We use bank-level 256-bit SSL encryption for all data transmission and storage. We're also SOC 2 Type II certified and fully GDPR compliant.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CTA -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto bg-background rounded-[40px] p-12 shadow-extruded text-center relative overflow-hidden">
+            <!-- Decorative circles -->
+            <div class="absolute top-0 left-0 w-32 h-32 bg-accent/5 rounded-full blur-2xl"></div>
+            <div class="absolute bottom-0 right-0 w-32 h-32 bg-accent-secondary/5 rounded-full blur-2xl"></div>
+            
+            <h2 class="font-display font-bold text-3xl md:text-4xl text-foreground mb-6 relative z-10">Ready to transform your workflow?</h2>
+            <p class="text-muted mb-10 max-w-lg mx-auto relative z-10">Join thousands of teams who have already switched to Acme. Start your journey today.</p>
+            
+            <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto relative z-10" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Enter your email address" class="flex-1 h-14 pl-6 pr-6 rounded-2xl bg-background shadow-inset-deep text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background transition-all">
+                <button class="h-14 px-8 rounded-2xl bg-accent text-white font-bold shadow-[6px_6px_12px_#5a52d5,-6px_-6px_12px_#7e74ff] hover:shadow-[8px_8px_16px_#5a52d5,-8px_-8px_16px_#7e74ff] hover:-translate-y-[1px] active:shadow-[inset_4px_4px_8px_#5a52d5,inset_-4px_-4px_8px_#7e74ff] active:translate-y-[1px] transition-all duration-300">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 8. About Us / Footer -->
+    <footer id="about" class="py-12 px-6 bg-background mt-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl shadow-extruded flex items-center justify-center text-accent">
+                            <span class="font-bold text-xl">A</span>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-tight text-foreground">Acme</span>
+                    </a>
+                    <p class="text-muted max-w-sm">
+                        About Us: We are a passionate team of designers and engineers dedicated to building software that feels as good as it looks. Our mission is to bring depth and tangibility back to the digital world.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-foreground mb-4">Product</h4>
+                    <ul class="space-y-2 text-muted text-sm">
+                        <li><a href="#" class="hover:text-accent transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Integrations</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-foreground mb-4">Company</h4>
+                    <ul class="space-y-2 text-muted text-sm">
+                        <li><a href="#" class="hover:text-accent transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-200/20 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-muted text-sm">© 2024 Acme Inc. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-muted hover:text-accent transition-colors"><span class="sr-only">Twitter</span><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg></a>
+                    <a href="#" class="text-muted hover:text-accent transition-colors"><span class="sr-only">GitHub</span><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
